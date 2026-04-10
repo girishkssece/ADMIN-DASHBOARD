@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-chart-line"></i>
+            <h2>Admin</h2>
+        </div>
+        <ul>
+            <li class="nav-item active" onclick="showDashboard()"><i class="fas fa-home"></i> Dashboard</li>
+            <li class="nav-item" onclick="showUsers()"><i class="fas fa-users"></i> Users</li>
+            <li class="nav-item" onclick="showReports()"><i class="fas fa-chart-bar"></i> Reports</li>
+            <li class="nav-item" onclick="showSettings()"><i class="fas fa-cog"></i> Settings</li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>Version 1.0</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Dashboard Section -->
+        <section id="dashboardSection">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">Welcome back, Girish</p>
+                </div>
+                <div class="user-profile">
+                    <span class="time" id="currentTime"></span>
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="cards">
+                <div class="card stat-card">
+                    <div class="card-icon users">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Total Users</h4>
+                        <h2 id="usersCount">3</h2>
+                        <p><span class="trend-up">↑ 12%</span> from last month</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-icon revenue">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Total Revenue</h4>
+                        <h2>$45,231</h2>
+                        <p><span class="trend-up">↑ 8%</span> from last month</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-icon sessions">
+                        <i class="fas fa-signal"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Active Sessions</h4>
+                        <h2>24</h2>
+                        <p><span class="trend-down">↓ 3%</span> from last hour</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="chart-section">
+                <div class="card">
+                    <h3>Activity Overview</h3>
+                    <div class="chart-placeholder">
+                        <p>📊 Chart visualization area</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <h3 class="table-title"><i class="fas fa-list"></i> Recent Users</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Join Date</th>
+                        <th>Last Login</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Arun</strong></td>
+                        <td>arun@gmail.com</td>
+                        <td><span class="badge active">Active</span></td>
+                        <td>Jan 15, 2026</td>
+                        <td>2 hours ago</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Priya</strong></td>
+                        <td>priya@gmail.com</td>
+                        <td><span class="badge active">Active</span></td>
+                        <td>Jan 20, 2026</td>
+                        <td>30 min ago</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rahul</strong></td>
+                        <td>rahul@gmail.com</td>
+                        <td><span class="badge inactive">Inactive</span></td>
+                        <td>Feb 5, 2026</td>
+                        <td>5 days ago</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Users Section -->
+        <section id="usersSection" style="display:none;">
+            <div class="topbar">
+                <div>
+                    <h1>Users Management</h1>
+                    <p class="subtitle">Manage all users in your system</p>
+                </div>
+            </div>
+
+            <!-- Add User Card -->
+            <div class="card add-user-card">
+                <h3><i class="fas fa-user-plus"></i> Add New User</h3>
+                <form class="form-grid" onsubmit="return addUser(event)">
+                    <input type="text" id="nameInput" placeholder="Full Name" required>
+                    <input type="email" id="emailInput" placeholder="Email Address" required>
+                    <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add User</button>
+                </form>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="🔍 Search by name or email..." onkeyup="filterUsers()">
+            </div>
+
+            <!-- Users Table -->
+            <div class="card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Join Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reportsSection" style="display:none;">
+            <div class="topbar">
+                <div>
+                    <h1>Reports</h1>
+                    <p class="subtitle">Analytics and insights</p>
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="card stat-card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>User Distribution</h4>
+                        <p>Analyze user demographics</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Monthly Growth</h4>
+                        <p>Track monthly trends</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>Geographic Data</h4>
+                        <p>User location insights</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settingsSection" style="display:none;">
+            <div class="topbar">
+                <div>
+                    <h1>Settings</h1>
+                    <p class="subtitle">Configure your dashboard</p>
+                </div>
+            </div>
+
+            <div class="card settings-card">
+                <h3><i class="fas fa-sliders-h"></i> General Settings</h3>
+                <div class="settings-item">
+                    <label>Dashboard Theme</label>
+                    <select>
+                        <option>Dark Theme (Current)</option>
+                        <option>Light Theme</option>
+                        <option>Auto</option>
+                    </select>
+                </div>
+                <div class="settings-item">
+                    <label>Notifications</label>
+                    <input type="checkbox" checked> Enable push notifications
+                </div>
+                <div class="settings-item">
+                    <label>Data Refresh</label>
+                    <select>
+                        <option>Every 5 minutes</option>
+                        <option>Every 10 minutes</option>
+                        <option>Every 30 minutes</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> Save Settings</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
